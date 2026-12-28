@@ -1,0 +1,43 @@
+---
+layout: default
+title: Publications
+key: publications
+---
+{% assign p = site.data.website.Profile %}
+{% assign papers = site.data.website.Papers %}
+{% assign years = papers | map: "Year" | uniq | sort | reverse %}
+{% if papers.size >= 6 %}
+<div class="filters" hidden><label>Find a paper<input type="search" placeholder="Title, author or keyword" id="query"></label>
+<label>Year<select id="year"><option value="">All years</option>{% for y in years %}<option>{{ y | escape }}</option>{% endfor %}</select></label>
+<button id="clear" type="button">Reset</button><p role="status" id="matches"></p></div>{% endif %}{% for y in years %}
+<div class="year-group"><h2 class="year-label">{{ y | escape }}</h2>{% for t in papers %}{% if t.Year == y %}
+{% assign journal_record = t.Journal | default: t.DOI | default: "" %}
+{% assign link = "" %}{% if t.Journal != nil and t.Journal != "" %}{% assign link = t.Journal %}{% elsif t.DOI != nil and t.DOI != "" %}{% assign link = t.DOI | prepend: 'https://doi.org/' %}{% elsif t.arXiv != nil and t.arXiv != "" %}{% assign link = t.arXiv | prepend: 'https://arxiv.org/abs/' %}{% endif %}
+{% capture heading %}{% if link != "" %}<a href="{{ link | escape }}">{% endif %}{{ t.Title | escape }}{% if link != "" %}</a>{% endif %}{% endcapture %}
+{% capture authors %}{% assign authorlist = t.Authors | split: "," %}{% for who in authorlist %}{% assign author = who | strip %}{% assign bio = site.data.website.Links[author] %}{% if author == p.Name %}<b>{{ author | escape }}</b>{% elsif bio and bio != "" %}<a href="{{ bio | escape }}">{{ author | escape }}</a>{% else %}{{ author | escape }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}{% endcapture %}
+<article class="paper archive__item">
+<h3 class="archive__item-title">{{ heading }}</h3>
+<p class="authors">{{ authors }}</p>
+<p class="venue"><em>{{ t.Venue | escape }}</em></p>
+<div class="resources links">
+{% if journal_record != "" %}<a class="btn" href="{{ link | escape }}">Journal</a>{% endif %}
+{% if t.arXiv != nil and t.arXiv != "" %}<a class="btn" href="https://arxiv.org/abs/{{ t.arXiv | escape }}">arXiv</a>{% endif %}
+{% if t['R code'] != nil and t['R code'] != "" %}<a class="btn" href="{{ t['R code'] | escape }}">R code</a>{% endif %}
+{% if t.Video != nil and t.Video != "" %}<a class="btn" href="{{ t.Video | escape }}">Video</a>{% endif %}
+{% if t.Poster != nil and t.Poster != "" %}<a class="btn" href="{{ t.Poster | escape }}">Poster</a>{% endif %}
+{% if t.Slides != nil and t.Slides != "" %}<a class="btn" href="{{ t.Slides | escape }}">Slides</a>{% endif %}
+{% if t.Summary != nil and t.Summary != "" %}<details><summary>Summary</summary><p>{{ t.Summary | escape }}</p></details>{% endif %}
+{% assign surname = authorlist | first | split: " " | last | downcase %}
+{% assign firstword = t.Title | split: " " | first | downcase %}
+<details><summary>BibTeX</summary><div class="bib"><pre>@{% if journal_record != "" %}article{% else %}misc{% endif %}{{ "{" }}{{ surname | escape }}{{ t.Year | escape }}{{ firstword | escape }}{{ forloop.index }},
+  title = { {{ t.Title | replace: "–", "--" | escape }} },
+  author = { {% for n in authorlist %}{{ n | strip | escape }}{% unless forloop.last %} and {% endunless %}{% endfor %} },
+  year = { {{ t.Year | escape }} }{% if journal_record != "" %},
+  journal = { {{ t.Venue | escape }} }{% endif %}{% if t.DOI != nil and t.DOI != "" %},
+  doi = { {{ t.DOI | escape }} }{% endif %}{% if t.arXiv != nil and t.arXiv != "" %},
+  archivePrefix = {arXiv},
+  eprint = { {{ t.arXiv | escape }} }{% endif %}{% if link != "" %},
+  url = "{{ link | escape }}"{% endif %}
+}</pre><button type="button" hidden>Copy BibTeX</button></div></details>
+</div>
+</article>{% endif %}{% endfor %}</div>{% else %}<p>No publications listed yet.</p>{% endfor %}
