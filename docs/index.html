@@ -1,0 +1,13 @@
+---
+layout: default
+title: About me
+key: index
+---
+{% assign p = site.data.website.Profile %}
+{% capture intro %}{{ p.Introduction | escape }}{% endcapture %}
+{% for ref in site.data.website.Links %}{% if ref[1] != "" %}{% capture replacement %}<a href="{{ ref[1] | escape }}">{{ ref[0] | escape }}</a>{% endcapture %}{% assign label = ref[0] | escape %}{% assign intro = intro | replace: label, replacement %}{% endif %}{% endfor %}
+<p>{{ intro }}</p>
+<p>{{ p.Research | escape }}</p>
+{% if p.Status != "" %}<p class="status">{{ p.Status | escape }}</p>{% endif %}
+{% if p.Interests != "" %}<h2 class="sub">Research interests</h2>
+<p>{{ p.Interests | escape }}</p>{% endif %}

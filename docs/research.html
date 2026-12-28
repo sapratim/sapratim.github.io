@@ -1,0 +1,12 @@
+---
+layout: default
+title: Research
+key: research
+---
+{% assign p = site.data.website.Profile %}
+<h2 class="sub">Doctoral thesis</h2>
+<h3 class="thesis">{% if p['Thesis link'] != "" %}<a href="{{ p['Thesis link'] | escape }}">{% endif %}{{ p.Thesis | escape }}{% if p['Thesis link'] != "" %}</a>{% endif %}</h3>
+<p>{{ p['Thesis overview'] | escape }}</p>
+{% if p['Current work'] != "" %}<h2 class="sub">Current work</h2><p>{{ p['Current work'] | escape }}</p>{% endif %}
+{% if p.Interests != "" %}<h2 class="sub">Other interests</h2><p>{{ p.Interests | escape }}</p>{% endif %}
+<div class="go"><a href="publications.html">Publications &amp; R code <svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>

@@ -1,0 +1,12 @@
+---
+layout: default
+title: Teaching
+key: teaching
+---
+{% assign p = site.data.website.Profile %}
+<p>{{ p['Teaching role'] | escape }}</p>
+<table aria-label="Courses"><thead><tr><th>Code</th><th>Course</th><th>Term</th></tr></thead><tbody>
+{% for c in site.data.website.Courses %}
+<tr><td>{{ c.Code | escape }}</td><th scope="row">{% if c.Link != nil and c.Link != "" %}<a href="{{ c.Link | escape }}">{% endif %}{{ c.Course | escape }}{% if c.Link != nil and c.Link != "" %}</a>{% endif %}</th><td>{{ c.Term | escape }}</td></tr>
+{% endfor %}
+</tbody></table>

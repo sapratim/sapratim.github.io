@@ -1,0 +1,78 @@
+{% comment %}
+Adapted from Academic Pages, https://github.com/academicpages/academicpages.github.io
+The MIT License (MIT)
+
+Copyright (c) 2016 Michael Rose
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+{% endcomment %}
+{% assign p = site.data.website.Profile %}
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ p.Name | escape }} | {% if page.key == 'index' %}{{ p.Position | escape }}{% else %}{{ page.title | escape }}{% endif %}</title>
+  <meta name="description" content="{{ p.Name | escape }} · {{ page.title | escape }} · {{ p.Position | escape }}, {{ p.Institution | escape }}">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  {% if page.key == 'publications' %}<script defer src="assets/publications.js"></script>{% endif %}
+</head>
+<body class="page-{{ page.key }}">
+<a class="jump" href="#content">Skip to content</a>
+<header class="masthead">
+  <nav aria-label="Main">
+    <a class="name" href="index.html">{{ p.Name | escape }}</a>
+    <ul>
+      <li><a href="index.html"{% if page.key == 'index' %} aria-current="page"{% endif %}>Home</a></li>
+      <li><a href="research.html"{% if page.key == 'research' %} aria-current="page"{% endif %}>Research</a></li>
+      <li><a href="publications.html"{% if page.key == 'publications' %} aria-current="page"{% endif %}>Publications</a></li>
+      <li><a href="talks.html"{% if page.key == 'talks' %} aria-current="page"{% endif %}>Talks &amp; awards</a></li>
+      <li><a href="teaching.html"{% if page.key == 'teaching' %} aria-current="page"{% endif %}>Teaching</a></li>
+      <li><a href="contact.html"{% if page.key == 'contact' %} aria-current="page"{% endif %}>Contact</a></li>
+    </ul>
+    {% if p.CV != "" %}<a class="cv" href="{{ p.CV | escape }}">CV <svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 18 18 6M6 6h12v12"/></svg></a>{% endif %}
+  </nav>
+</header>
+<div class="wrap">
+  <aside class="sidebar" aria-label="Profile"><div itemscope itemtype="https://schema.org/Person">
+  <div class="author__avatar">{% if p.Photo != "" %}<span class="face"><img width="192" height="192" fetchpriority="high" src="{{ p.Photo | escape }}" alt="Portrait of {{ p.Name | escape }}" style="--zoom:{{ p['Photo zoom'] | plus: 0 }};--x:{{ p['Photo focus X'] | plus: 0 }}%;--y:{{ p['Photo focus Y'] | plus: 0 }}%"></span>{% endif %}</div>
+  <div class="author__content">
+    <h2 class="author__name" itemprop="name">{{ p.Name | escape }}</h2>
+    <p class="author__bio">{{ p.Role | escape }}</p>
+  </div>
+  <div class="author__urls-wrapper">
+    <ul class="author__urls social-icons">
+      {% if p.Location != "" %}<li class="author__desktop"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4-5 7.5-9.2 7.5-13a7.5 7.5 0 1 0-15 0c0 3.8 3.5 8 7.5 13Z"/><circle cx="12" cy="9" r="2.55"/></svg> {{ p.Location | escape }}</li>{% endif %}
+      <li class="institution"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 10-5 10 5v1H2ZM3 20h18M5 17v-5m5 5v-5m4 5v-5m5 5v-5"/></svg> {{ p.Institution | escape }}</li>
+      {% if p.Email != "" %}<li><a href="mailto:{{ p.Email | escape }}"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg> Email</a></li>{% endif %}
+      {% if p.GitHub != "" %}<li><a href="{{ p.GitHub | escape }}"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21v-3.2c0-1.1.3-1.8.8-2.2-3.2-.4-6.2-1.5-6.2-6A5 5 0 0 1 5 6c-.2-.8-.5-2 .2-3.6 1.8 0 3.6 1 4.4 1.5 1.7-.4 3.1-.4 4.8 0 .8-.5 2.6-1.5 4.4-1.5.7 1.6.4 2.8.2 3.6a5 5 0 0 1 1.4 3.6c0 4.5-3 5.6-6.2 6 .5.4.8 1.1.8 2.2V21M9 19c-4 1.3-4.5-2.2-6.5-2.5"/></svg> GitHub</a></li>{% endif %}
+      {% if p.CV != "" %}<li class="sidebar-cv"><a href="{{ p.CV | escape }}"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l5 5v15H5V2h1Zm8 1v5h5M9 12h6m-6 4h6"/></svg> Curriculum vitae</a></li>{% endif %}
+      {% if p['Google Scholar'] != "" or p.ORCID != "" or p.LinkedIn != "" %}<li>{% if p['Google Scholar'] != "" %}<a href="{{ p['Google Scholar'] | escape }}">Google Scholar</a> {% endif %}{% if p['ORCID'] != "" %}<a href="{{ p['ORCID'] | escape }}">ORCID</a> {% endif %}{% if p['LinkedIn'] != "" %}<a href="{{ p['LinkedIn'] | escape }}">LinkedIn</a> {% endif %}</li>{% endif %}
+    </ul>
+  </div>
+</div></aside>
+  <main class="page" id="content" tabindex="-1">
+    <h1>{{ page.title | escape }}</h1>
+    {{ content }}
+  </main>
+</div>
+<footer><div>© {{ p.Name | escape }}<span>Built with <a href="https://github.com/academicpages/academicpages.github.io">Academic Pages</a></span></div></footer>
+</body>
+</html>

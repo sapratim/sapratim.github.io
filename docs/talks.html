@@ -1,0 +1,13 @@
+---
+layout: default
+title: Talks & awards
+key: talks
+---
+{% assign p = site.data.website.Profile %}
+{% for h in site.data.website.Highlights %}
+<article class="highlight">
+  <span class="date">{{ h.Date | escape }}</span>
+  <div><h2>{% if h.Link != nil and h.Link != "" %}<a href="{{ h.Link | escape }}">{% endif %}{{ h.Title | escape }}{% if h.Link != nil and h.Link != "" %}</a>{% endif %}</h2>
+  <p>{{ h.Event | escape }}</p>{% if h.Topic != nil and h.Topic != "" %}<p class="topic">{{ h.Topic | escape }}</p>{% endif %}</div>
+</article>
+{% else %}<p>No talks listed yet.</p>{% endfor %}
