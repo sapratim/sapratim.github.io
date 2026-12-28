@@ -38,9 +38,9 @@ SOFTWARE.
 <a class="jump" href="#content">Skip to content</a>
 <header class="masthead">
   <nav aria-label="Main">
-    <a class="name" href="index.html">{{ p.Name | escape }}</a>
+    <a class="name" href="/">{{ p.Name | escape }}</a>
     <ul>
-      <li><a href="index.html"{% if page.key == 'index' %} aria-current="page"{% endif %}>Home</a></li>
+      <li><a href="/"{% if page.key == 'index' %} aria-current="page"{% endif %}>Home</a></li>
       <li><a href="research.html"{% if page.key == 'research' %} aria-current="page"{% endif %}>Research</a></li>
       <li><a href="publications.html"{% if page.key == 'publications' %} aria-current="page"{% endif %}>Publications</a></li>
       <li><a href="talks.html"{% if page.key == 'talks' %} aria-current="page"{% endif %}>Talks &amp; awards</a></li>
