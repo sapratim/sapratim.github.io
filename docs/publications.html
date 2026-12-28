@@ -37,7 +37,7 @@ key: publications
   doi = { {{ t.DOI | escape }} }{% endif %}{% if t.arXiv != nil and t.arXiv != "" %},
   archivePrefix = {arXiv},
   eprint = { {{ t.arXiv | escape }} }{% endif %}{% if link != "" %},
-  url = {{ "{" }}{{ link | escape }}{{ "}" }}{% endif %}
+  url = "{{ link | escape }}"{% endif %}
 }</pre><button type="button" hidden>Copy BibTeX</button></div></details>
 </div>
 </article>{% endif %}{% endfor %}</div>{% else %}<p>No publications listed yet.</p>{% endfor %}
