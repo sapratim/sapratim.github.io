@@ -30,7 +30,6 @@ SOFTWARE.
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>{{ p.Name | escape }} | {% if page.key == 'index' %}{{ p.Position | escape }}{% else %}{{ page.title | escape }}{% endif %}</title>
   <meta name="description" content="{{ p.Name | escape }} · {{ page.title | escape }} · {{ p.Position | escape }}, {{ p.Institution | escape }}">
-  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/site.css">
   {% if page.key == 'publications' %}<script defer src="assets/publications.js"></script>{% endif %}
 </head>
